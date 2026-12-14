@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Informe de alquileres. Se puede abrir y editar con Jaspersoft Studio. -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="alquileres" pageWidth="842" pageHeight="595" orientation="Landscape"
+              columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+    <style name="Base" isDefault="true" fontName="SansSerif" fontSize="9"/>
+    <style name="Cabecera" style="Base" mode="Opaque" forecolor="#FFFFFF" backcolor="#1F4E79" isBold="true"/>
+    <style name="Fila" style="Base">
+        <conditionalStyle>
+            <conditionExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></conditionExpression>
+            <style mode="Opaque" backcolor="#EEF3F8"/>
+        </conditionalStyle>
+    </style>
+
+    <parameter name="DESDE" class="java.lang.String"/>
+    <parameter name="HASTA" class="java.lang.String"/>
+    <parameter name="FILTRO_ESTADO" class="java.lang.String"/>
+
+    <field name="numExpediente" class="java.lang.String"/>
+    <field name="fechaEntrada" class="java.util.Date"/>
+    <field name="mesesEstimados" class="java.lang.Integer"/>
+    <field name="cliente" class="java.lang.String"/>
+    <field name="dni" class="java.lang.String"/>
+    <field name="referencia" class="java.lang.String"/>
+    <field name="vivienda" class="java.lang.String"/>
+    <field name="precioMensual" class="java.math.BigDecimal"/>
+    <field name="estado" class="java.lang.String"/>
+    <field name="importePendiente" class="java.math.BigDecimal"/>
+
+    <variable name="TOTAL_PENDIENTE" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{importePendiente}]]></variableExpression>
+    </variable>
+
+    <title>
+        <band height="62">
+            <staticText>
+                <reportElement x="0" y="0" width="560" height="26" forecolor="#1F4E79"/>
+                <textElement><font size="18" isBold="true"/></textElement>
+                <text><![CDATA[SmartOcupation · Informe de alquileres]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="30" width="560" height="14"/>
+                <textFieldExpression><![CDATA["Fecha de entrada del " + $P{DESDE} + " al " + $P{HASTA} + "   ·   Estado de cobro: " + $P{FILTRO_ESTADO}]]></textFieldExpression>
+            </textField>
+            <textField pattern="dd/MM/yyyy HH:mm">
+                <reportElement x="602" y="0" width="200" height="14"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+            </textField>
+            <line>
+                <reportElement x="0" y="52" width="802" height="1" forecolor="#1F4E79"/>
+            </line>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="18">
+            <staticText><reportElement style="Cabecera" x="0" y="0" width="80" height="18"/><box leftPadding="3"/><textElement verticalAlignment="Middle"/><text><![CDATA[Expediente]]></text></staticText>
+            <staticText><reportElement style="Cabecera" x="80" y="0" width="62" height="18"/><textElement verticalAlignment="Middle"/><text><![CDATA[Entrada]]></text></staticText>
+            <staticText><reportElement style="Cabecera" x="142" y="0" width="38" height="18"/><textElement textAlignment="Center" verticalAlignment="Middle"/><text><![CDATA[Meses]]></text></staticText>
+            <staticText><reportElement style="Cabecera" x="180" y="0" width="150" height="18"/><textElement verticalAlignment="Middle"/><text><![CDATA[Cliente]]></text></staticText>
+            <staticText><reportElement style="Cabecera" x="330" y="0" width="62" height="18"/><textElement verticalAlignment="Middle"/><text><![CDATA[DNI]]></text></staticText>
+            <staticText><reportElement style="Cabecera" x="392" y="0" width="70" height="18"/><textElement verticalAlignment="Middle"/><text><![CDATA[Referencia]]></text></staticText>
+            <staticText><reportElement style="Cabecera" x="462" y="0" width="160" height="18"/><textElement verticalAlignment="Middle"/><text><![CDATA[Vivienda]]></text></staticText>
+            <staticText><reportElement style="Cabecera" x="622" y="0" width="55" height="18"/><textElement textAlignment="Right" verticalAlignment="Middle"/><text><![CDATA[€/mes]]></text></staticText>
+            <staticText><reportElement style="Cabecera" x="677" y="0" width="70" height="18"/><box leftPadding="6"/><textElement verticalAlignment="Middle"/><text><![CDATA[Cobro]]></text></staticText>
+            <staticText><reportElement style="Cabecera" x="747" y="0" width="55" height="18"/><box rightPadding="3"/><textElement textAlignment="Right" verticalAlignment="Middle"/><text><![CDATA[Pendiente]]></text></staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="16">
+            <textField><reportElement style="Fila" stretchType="RelativeToTallestObject" x="0" y="0" width="80" height="16"/><box leftPadding="3"/><textElement verticalAlignment="Middle"/><textFieldExpression><![CDATA[$F{numExpediente}]]></textFieldExpression></textField>
+            <textField pattern="dd/MM/yyyy"><reportElement style="Fila" stretchType="RelativeToTallestObject" x="80" y="0" width="62" height="16"/><textElement verticalAlignment="Middle"/><textFieldExpression><![CDATA[$F{fechaEntrada}]]></textFieldExpression></textField>
+            <textField><reportElement style="Fila" stretchType="RelativeToTallestObject" x="142" y="0" width="38" height="16"/><textElement textAlignment="Center" verticalAlignment="Middle"/><textFieldExpression><![CDATA[$F{mesesEstimados}]]></textFieldExpression></textField>
+            <textField textAdjust="StretchHeight"><reportElement style="Fila" stretchType="RelativeToTallestObject" x="180" y="0" width="150" height="16"/><textElement verticalAlignment="Middle"/><textFieldExpression><![CDATA[$F{cliente}]]></textFieldExpression></textField>
+            <textField><reportElement style="Fila" stretchType="RelativeToTallestObject" x="330" y="0" width="62" height="16"/><textElement verticalAlignment="Middle"/><textFieldExpression><![CDATA[$F{dni}]]></textFieldExpression></textField>
+            <textField><reportElement style="Fila" stretchType="RelativeToTallestObject" x="392" y="0" width="70" height="16"/><textElement verticalAlignment="Middle"/><textFieldExpression><![CDATA[$F{referencia}]]></textFieldExpression></textField>
+            <textField textAdjust="StretchHeight"><reportElement style="Fila" stretchType="RelativeToTallestObject" x="462" y="0" width="160" height="16"/><textElement verticalAlignment="Middle"/><textFieldExpression><![CDATA[$F{vivienda}]]></textFieldExpression></textField>
+            <textField pattern="#,##0.00"><reportElement style="Fila" stretchType="RelativeToTallestObject" x="622" y="0" width="55" height="16"/><textElement textAlignment="Right" verticalAlignment="Middle"/><textFieldExpression><![CDATA[$F{precioMensual}]]></textFieldExpression></textField>
+            <textField><reportElement style="Fila" stretchType="RelativeToTallestObject" x="677" y="0" width="70" height="16"/><box leftPadding="6"/><textElement verticalAlignment="Middle"/><textFieldExpression><![CDATA[$F{estado}]]></textFieldExpression></textField>
+            <textField pattern="#,##0.00"><reportElement style="Fila" stretchType="RelativeToTallestObject" x="747" y="0" width="55" height="16"/><box rightPadding="3"/><textElement textAlignment="Right" verticalAlignment="Middle"/><textFieldExpression><![CDATA[$F{importePendiente}]]></textFieldExpression></textField>
+        </band>
+    </detail>
+
+    <pageFooter>
+        <band height="16">
+            <textField>
+                <reportElement x="602" y="2" width="200" height="14"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+    <summary>
+        <band height="30">
+            <line><reportElement x="0" y="4" width="802" height="1" forecolor="#1F4E79"/></line>
+            <textField>
+                <reportElement x="0" y="10" width="400" height="16"/>
+                <textElement><font isBold="true"/></textElement>
+                <textFieldExpression><![CDATA["Total de alquileres: " + $V{REPORT_COUNT}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00 €">
+                <reportElement x="552" y="10" width="250" height="16"/>
+                <box rightPadding="3"/>
+                <textElement textAlignment="Right"><font isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$V{TOTAL_PENDIENTE}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="452" y="10" width="100" height="16"/>
+                <textElement textAlignment="Right"><font isBold="true"/></textElement>
+                <text><![CDATA[Total pendiente:]]></text>
+            </staticText>
+        </band>
+    </summary>
+
+    <noData>
+        <band height="30">
+            <staticText>
+                <reportElement x="0" y="0" width="802" height="30"/>
+                <text><![CDATA[No hay alquileres en el rango indicado.]]></text>
+            </staticText>
+        </band>
+    </noData>
+</jasperReport>

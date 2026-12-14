@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>es.smartocupation</groupId>
+        <artifactId>smartocupation</artifactId>
+        <version>1.0</version>
+    </parent>
+
+    <artifactId>selector-fechas</artifactId>
+    <packaging>jar</packaging>
+    <name>Componente SelectorRangoFechas</name>
+    <description>Componente Swing reutilizable que agrupa dos JDateChooser (desde / hasta).</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.toedter</groupId>
+            <artifactId>jcalendar</artifactId>
+        </dependency>
+    </dependencies>
+</project>
